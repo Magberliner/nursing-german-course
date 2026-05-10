@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nursing German Course - 6 Week Interactive Website</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #5a6877;
+      --paper: #f4f7f6;
+      --surface: #ffffff;
+      --line: #d6dee5;
+      --blue: #205b8c;
+      --teal: #18736c;
+      --rose: #a74158;
+      --gold: #b27a22;
+      --good: #1d7a4e;
+      --bad: #b23d3d;
+      --soft-blue: #e8f2fa;
+      --soft-teal: #e6f4f2;
+      --soft-rose: #faedf0;
+      --soft-gold: #fff4db;
+      --soft-gray: #f8fafb;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    header {
+      color: white;
+      background:
+        linear-gradient(135deg, rgba(32, 91, 140, .98), rgba(24, 115, 108, .94)),
+        linear-gradient(90deg, transparent, rgba(255, 255, 255, .12));
+      padding: 28px 20px;
+    }
+
+    .wrap { max-width: 1240px; margin: 0 auto; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: 0; }
+    h1 { font-size: clamp(2.25rem, 4vw, 4.25rem); max-width: 760px; }
+    h2 { font-size: clamp(1.45rem, 2.1vw, 2.1rem); margin-bottom: 10px; }
+    h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+    p { margin: 0 0 12px; }
+
+    .kicker {
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: .78rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    header .kicker { color: rgba(255,255,255,.78); }
+
+    .subtitle {
+      color: rgba(255,255,255,.9);
+      max-width: 760px;
+      font-size: 1.08rem;
+      margin: 16px 0 20px;
+    }
+
+    button, .link-button {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-height: 42px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:hover, .link-button:hover { filter: brightness(.98); }
+    .primary { background: var(--rose); color: white; }
+    .secondary { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.45); color: white; }
+    .plain { border-color: var(--line); background: var(--soft-gray); color: var(--ink); }
+    .ghost { border-color: var(--line); background: white; color: var(--ink); }
+
+    .hero-tools, .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    .hero-board {
+      background: rgba(255,255,255,.96);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 20px 55px rgba(0,0,0,.18);
+    }
+
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .photo-strip img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .preview-row {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid #ecf0f3;
+    }
+
+    .preview-row:first-child { border-top: 0; }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--blue);
+      font-weight: 900;
+    }
+
+    main { padding: 22px 20px 48px; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 12px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .panel, .side-panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .week-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .week-button {
+      width: 100%;
+      justify-content: flex-start;
+      background: white;
+      border-color: var(--line);
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .week-button.active {
+      background: var(--soft-blue);
+      color: var(--blue);
+      border-color: #c7ddec;
+    }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 0;
+    }
+
+    .view-tab {
+      border-color: var(--line);
+      background: white;
+      color: var(--ink);
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .view-tab.active {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+
+    .week-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    .week-image {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 180px;
+    }
+
+    .week-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta-grid, .grid-2, .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .score-grid { grid-template-columns: repeat(4, minmax(130px, 1fr)); }
+
+    .card, .note, .case-card, .quiz-card, .answer-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--soft-gray);
+    }
+
+    .note { background: var(--soft-gold); border-color: #ead3a5; }
+    .case-card { background: white; border-left: 5px solid var(--teal); margin: 12px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: .94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #eef4f8; }
+
+    .vocab-table {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quiz-card { margin: 10px 0; background: white; }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .options button {
+      border-color: var(--line);
+      background: #fbfcfd;
+      color: var(--ink);
+    }
+
+    .options button.correct { border-color: var(--good); background: #e7f4ed; color: var(--good); }
+    .options button.wrong { border-color: var(--bad); background: #fbecec; color: var(--bad); }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: var(--soft-gray);
+    }
+
+    .feedback.show.good { display: block; border-color: #bde1c9; background: #ecf8f1; color: #105d38; }
+    .feedback.show.bad { display: block; border-color: #efb8b8; background: #fff0f0; color: #8a2828; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: white;
+    }
+
+    textarea { min-height: 170px; resize: vertical; }
+    label { display: block; font-weight: 850; margin: 12px 0 6px; }
+
+    .tag {
+      display: inline-flex;
+      min-height: 26px;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--soft-blue);
+      color: var(--blue);
+      font-size: .82rem;
+      font-weight: 800;
+      margin: 0 6px 8px 0;
+    }
+
+    .progress {
+      height: 12px;
+      border-radius: 999px;
+      background: #e7ecef;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--teal));
+      transition: width .2s ease;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    output { display: block; font-size: 1.6rem; color: var(--rose); font-weight: 900; }
+
+    .hidden { display: none; }
+
+    footer {
+      color: var(--muted);
+      padding: 0 20px 24px;
+    }
+
+    @media (max-width: 980px) {
+      .hero, .app-shell, .week-hero, .vocab-table { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .score-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      .meta-grid, .grid-2, .score-grid { grid-template-columns: 1fr; }
+      header, main { padding-left: 14px; padding-right: 14px; }
+    }
+
+    @media print {
+      header, .sidebar, .view-tabs, .actions, footer, button { display: none !important; }
+      body { background: white; }
+      main { padding: 0; }
+      .app-shell { display: block; }
+      .panel { border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="kicker">All-in-one interactive course</div>
+        <h1>German for Nursing School</h1>
+        <p class="subtitle">Six weeks in one website: reading, writing, grammar, Pflegewortschatz, quizzes, master answers, and skill checks for nursing school in Germany.</p>
+        <div class="hero-tools">
+          <button class="primary" id="startCourse">Start Week 1</button>
+          <button class="secondary" onclick="window.print()">Print Current View</button>
+          <a class="link-button secondary" href="README.md">Course Notes</a>
+        </div>
+      </div>
+      <div class="hero-board">
+        <div class="photo-strip">
+          <img src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&w=700&q=80" alt="Nurse smiling with elderly patient">
+          <img src="https://images.pexels.com/photos/34328480/pexels-photo-34328480.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Caregiver supporting mobility">
+          <img src="https://images.unsplash.com/photo-1758691462858-f1286e5daf40?auto=format&fit=crop&w=700&q=80" alt="Healthcare consultation">
+        </div>
+        <div class="preview-row"><span class="num">1</span><span>Choose a week from the course sidebar.</span></div>
+        <div class="preview-row"><span class="num">2</span><span>Study 20 words and 20 verbs with English.</span></div>
+        <div class="preview-row"><span class="num">3</span><span>Practice reading, grammar, writing, and handover.</span></div>
+        <div class="preview-row"><span class="num">4</span><span>Check yourself with master answers and skill score.</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap app-shell">
+      <aside class="sidebar">
+        <div class="side-panel">
+          <div class="kicker">Course weeks</div>
+          <div class="week-list" id="weekList"></div>
+        </div>
+        <div class="side-panel">
+          <div class="kicker">Skill Score</div>
+          <p id="scoreLabel">Current week average: 3.0 / 5</p>
+          <div class="progress"><span id="scoreBar"></span></div>
+        </div>
+      </aside>
+
+      <section class="panel" id="app">
+        <div id="weekHeader"></div>
+        <div class="view-tabs" id="viewTabs"></div>
+        <div id="viewContent"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">All six weeks are now inside this single interactive HTML file. Separate printable files remain available in the folder.</div>
+  </footer>
+
+  <script>
+    const photos = [
+      "https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&w=900&q=80",
+      "https://images.pexels.com/photos/34328480/pexels-photo-34328480.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.unsplash.com/photo-1758691462858-f1286e5daf40?auto=format&fit=crop&w=900&q=80"
+    ];
+
+    const weeks = [
+      {
+        title: "Week 1",
+        topic: "Orientation, Mobility, and Care Support",
+        grammar: "Dativ/Akkusativ, objective nursing language",
+        printable: "week-1-printable.html",
+        image: photos[0],
+        method: [
+          "Separate observation from opinion.",
+          "Mark problem, resource, risk, and care measure.",
+          "Write short objective Pflegebericht sentences.",
+          "Practice Dativ with helfen and Akkusativ with unterstützen."
+        ],
+        words: [
+          ["die Orientierung","orientation","time, place, situation, person"],["die Desorientierung","disorientation","patient cannot orient herself"],["die Mobilität","mobility","movement and transfer"],["die Gangunsicherheit","unsteady gait","unsafe walking"],["das Sturzrisiko","fall risk","risk of falling"],["der Transfer","transfer","bed to chair"],["die Körperpflege","body care","washing, dressing"],["die Selbstständigkeit","independence","what patient can do alone"],["die Ressource","resource","remaining ability"],["die Unterstützung","support","help from nurse"],["die Beobachtung","observation","visible change"],["die Maßnahme","care measure","what nursing does"],["die Schmerzeinschätzung","pain assessment","pain scale"],["die Belastung","weight-bearing","putting weight on leg"],["die Klingel","call bell","patient calls for help"],["die Orientierungshilfe","orientation aid","clock, calendar"],["der Pflegebericht","nursing report","objective documentation"],["die Übergabe","handover","shift report"],["die Kompressionsstrümpfe","compression stockings","help putting on"],["die Prophylaxe","prevention","preventive care"]
+        ],
+        verbs: [
+          ["beobachten","to observe"],["unterstützen","to support"],["helfen","to help"],["begleiten","to accompany"],["anleiten","to instruct"],["einschätzen","to assess"],["dokumentieren","to document"],["beruhigen","to calm"],["erklären","to explain"],["fragen nach","to ask for/about"],["klagen über","to complain of"],["benötigen","to need"],["durchführen","to carry out"],["ermüden","to become tired"],["sich festhalten","to hold on"],["aufstehen","to stand up"],["belasten","to put weight on"],["waschen","to wash"],["anziehen","to get dressed"],["übergeben","to hand over"]
+        ],
+        cases: [
+          "Frau Schneider, 82 Jahre, fragt wiederholt nach dem Datum und sucht ihr Zimmer. Sie wirkt unruhig, lässt sich aber durch ruhiges Ansprechen beruhigen.",
+          "Herr Bauer, 76 Jahre, steht nach einer Hüftoperation unsicher auf. Beim Transfer vom Bett zum Stuhl benötigt er Unterstützung.",
+          "Frau Demir, 69 Jahre, kann Gesicht und Oberkörper waschen, benötigt aber Hilfe beim Rücken und bei Kompressionsstrümpfen."
+        ],
+        quiz: [
+          ["Die Pflegekraft hilft ___ Patientin.","der",["die","der","den"]],
+          ["Die Pflegekraft unterstützt ___ Patienten.","den",["dem","den","der"]],
+          ["Frau Schneider sagt, ___ sie ihr Zimmer nicht findet.","dass",["weil","dass","wenn"]],
+          ["Herr Bauer braucht Hilfe ___ Transfer.","beim",["beim","bei die","für dem"]],
+          ["Die Patientin hält sich ___ Rollator fest.","am",["am","den","zur"]],
+          ["Aufgrund ___ Gangunsicherheit besteht Sturzrisiko.","der",["die","der","den"]],
+          ["Die Beobachtung ___ im Pflegebericht dokumentiert.","wird",["wird","hat","kann"]],
+          ["Der Patient wird zur Klingelnutzung ___.","angeleitet",["angeleitet","begleitet","belastet"]]
+        ],
+        writing: "Write 6-8 sentences about Herr Bauer. Include pain, mobility, support, fall risk, and one objective measure.",
+        master: "Herr Bauer ist 76 Jahre alt und befindet sich nach einer Hüftoperation auf Station. Beim Aufstehen wirkt er unsicher und hält sich am Nachttisch fest. Er klagt über Schmerzen beim Belasten des rechten Beins. Beim Transfer vom Bett zum Stuhl benötigt der Patient Unterstützung durch eine Pflegekraft. Aufgrund der unsicheren Mobilität besteht ein erhöhtes Sturzrisiko. Der Patient wurde zur Nutzung der Klingel angeleitet. Die Beobachtungen wurden im Pflegebericht dokumentiert."
+      },
+      {
+        title: "Week 2",
+        topic: "Vital Signs, Pain, and Symptoms",
+        grammar: "weil, dass, wenn, obwohl",
+        printable: "week-2-printable.html",
+        image: photos[2],
+        method: ["Read values exactly.", "Separate symptom, value, risk, and measure.", "Use Nebensätze to explain reasons.", "Document measurable information."],
+        words: [
+          ["die Vitalzeichen","vital signs","temperature, pulse, blood pressure"],["die Körpertemperatur","body temperature","normal or elevated"],["der Puls","pulse","regular, fast, weak"],["der Blutdruck","blood pressure","high, low, stable"],["die Atmung","breathing","calm, shallow, fast"],["die Sauerstoffsättigung","oxygen saturation","SpO2 in percent"],["die Schmerzskala","pain scale","0 to 10"],["die Schmerzlokalisation","pain location","where pain is"],["die Schmerzausstrahlung","pain radiation","pain radiates"],["die Übelkeit","nausea","feeling sick"],["der Schwindel","dizziness","when standing"],["die Schwäche","weakness","general or local"],["die Atemnot","shortness of breath","at rest or exertion"],["der Husten","cough","dry/productive"],["der Auswurf","sputum","clear/yellow/bloody"],["die Flüssigkeitsaufnahme","fluid intake","low or enough"],["die Ausscheidung","output","urine/stool"],["die Hautfarbe","skin color","pale/red/blue"],["der Allgemeinzustand","general condition","reduced/stable"],["die Verschlechterung","deterioration","condition worsens"]
+        ],
+        verbs: [["messen","to measure"],["kontrollieren","to check"],["beobachten","to observe"],["einschätzen","to assess"],["angeben","to state"],["klagen über","to complain of"],["berichten über","to report"],["ausstrahlen","to radiate"],["atmen","to breathe"],["husten","to cough"],["schwitzen","to sweat"],["frieren","to feel cold"],["trinken","to drink"],["ausscheiden","to excrete"],["sich verschlechtern","to deteriorate"],["sich verbessern","to improve"],["weiterleiten","to pass on"],["informieren","to inform"],["dokumentieren","to document"],["reagieren auf","to respond to"]],
+        cases: [
+          "Herr Lehmann klagt über Druckgefühl in der Brust. Schmerzen 7/10, Ausstrahlung in den linken Arm, Haut blass und feucht.",
+          "Frau Krüger wirkt abgeschlagen und friert. Temperatur 38,6 °C, Puls beschleunigt, geringe Flüssigkeitsaufnahme.",
+          "Frau Yilmaz berichtet über Atemnot bei Belastung. SpO2 91 Prozent, Atmung flach und beschleunigt."
+        ],
+        quiz: [
+          ["Die Pflegefachkraft wird informiert, ___ der Schmerz ausstrahlt.","weil",["weil","dass","wenn"]],
+          ["Herr Lehmann gibt an, ___ die Schmerzen 7/10 betragen.","dass",["obwohl","dass","weil"]],
+          ["___ die Sauerstoffsättigung weiter sinkt, wird die Pflegefachkraft informiert.","wenn",["wenn","dass","weil"]],
+          ["___ Frau Krüger friert, ist die Körpertemperatur erhöht.","obwohl",["obwohl","dass","wenn"]],
+          ["Die Patientin berichtet, ___ sie bei Belastung Atemnot hat.","dass",["dass","weil","wenn"]],
+          ["Frau Krüger soll zum Trinken motiviert werden, ___ die Flüssigkeitsaufnahme gering ist.","weil",["weil","obwohl","dass"]],
+          ["___ der Patient erneut Brustschmerzen angibt, sollen die Vitalzeichen kontrolliert werden.","wenn",["wenn","weil","dass"]],
+          ["___ die Atmung sich nach der Pause verbessert, bleibt die Patientin beobachtungspflichtig.","obwohl",["obwohl","wenn","dass"]]
+        ],
+        writing: "Write a Pflegebericht about Frau Krüger or Frau Yilmaz. Include values, symptoms, measures, and two Nebensätze.",
+        master: "Frau Krüger wirkt seit dem Morgen abgeschlagen und friert. Die Körpertemperatur beträgt 38,6 °C, der Puls ist beschleunigt. Seit dem Frühstück trinkt sie nur wenig. Da die Temperatur erhöht ist und die Flüssigkeitsaufnahme gering bleibt, werden die Vitalzeichen weiter kontrolliert. Die Patientin wird zum Trinken motiviert. Die Flüssigkeitsaufnahme wird beobachtet und dokumentiert. Wenn sich der Allgemeinzustand verschlechtert, wird die Pflegefachkraft informiert."
+      },
+      {
+        title: "Week 3",
+        topic: "Body Care, Prophylaxis, and Documentation",
+        grammar: "Perfekt and Präteritum",
+        printable: "week-3-printable.html",
+        image: photos[1],
+        method: ["Separate resource and deficit.", "Name prophylaxis clearly.", "Use past tense for completed actions.", "Protect privacy in body-care language."],
+        words: [
+          ["die Körperpflege","body care","washing/dressing"],["die Teilkörperpflege","partial body wash","in bed or bathroom"],["die Mundpflege","oral care","mouth/teeth"],["die Intimpflege","intimate hygiene","private care"],["die Hautbeobachtung","skin observation","redness/wound"],["die Rötung","redness","skin change"],["die Druckstelle","pressure mark","risk area"],["der Dekubitus","pressure injury","pressure sore"],["die Lagerung","positioning","relieve pressure"],["die Mobilisation","mobilization","moving out of bed"],["die Prophylaxe","prevention","prevent complications"],["die Dekubitusprophylaxe","pressure injury prevention","positioning"],["die Thromboseprophylaxe","thrombosis prevention","movement/stockings"],["die Pneumonieprophylaxe","pneumonia prevention","breathing support"],["die Kontrakturprophylaxe","contracture prevention","range of motion"],["die Ressource","resource","ability"],["die Einschränkung","limitation","difficulty"],["die Selbstständigkeit","independence","alone/with help"],["die Privatsphäre","privacy","protect dignity"],["das Schamgefühl","sense of shame","sensitive care"]
+        ],
+        verbs: [["waschen","to wash"],["duschen","to shower"],["abtrocknen","to dry"],["eincremen","to apply cream"],["anziehen","to dress"],["ausziehen","to undress"],["unterstützen","to support"],["anleiten","to instruct"],["motivieren","to motivate"],["beobachten","to observe"],["lagern","to position"],["mobilisieren","to mobilize"],["durchführen","to perform"],["fördern","to promote"],["erhalten","to maintain"],["vermeiden","to avoid"],["schützen","to protect"],["dokumentieren","to document"],["wirken","to appear"],["können","to be able to"]],
+        cases: ["Frau Klein kann Gesicht und Oberkörper selbst waschen, benötigt aber Hilfe beim Rücken und Anziehen.", "Herr Seidel ist bettlägerig. Am Sakralbereich wurde eine nicht wegdrückbare Rötung beobachtet.", "Frau Nowak bewegt sich nach einer Operation wenig. Bewegungsübungen wurden angeleitet."],
+        quiz: [
+          ["Die Pflegekraft ___ die Haut beobachtet.","hat",["hat","ist","war"]],
+          ["Die Lagerung ___ angepasst.","wurde",["wurde","hat","konnte"]],
+          ["Frau Klein ___ erschöpft.","wirkte",["hat","wirkte","wurde"]],
+          ["Sie ___ den Oberkörper selbst waschen.","konnte",["konnte","hatte","wurde"]],
+          ["Die Auszubildende ___ Bewegungsübungen angeleitet.","hat",["ist","hat","war"]],
+          ["Die Beobachtung ___ dokumentiert.","wurde",["wurde","hatte","konnte"]],
+          ["Herr Seidel ___ eine Rötung am Sakralbereich.","hatte",["hatte","wurde","konnte"]],
+          ["Frau Nowak ___ zur Mobilisation motiviert.","wurde",["hat","wurde","war"]]
+        ],
+        writing: "Write a Pflegebericht about body care or prophylaxis. Use at least three past-tense forms.",
+        master: "Herr Seidel ist überwiegend bettlägerig. Am Sakralbereich wurde eine nicht wegdrückbare Rötung beobachtet. Die Haut wurde entlastet und die Lagerung wurde angepasst. Zur Dekubitusprophylaxe wurde auf eine druckentlastende Position geachtet. Die Hautbeobachtung wurde im Pflegebericht dokumentiert. Weitere Hautkontrollen sind erforderlich."
+      },
+      {
+        title: "Week 4",
+        topic: "Nutrition, Fluids, and Elimination",
+        grammar: "Prepositions and adjective endings",
+        printable: "week-4-printable.html",
+        image: photos[2],
+        method: ["Record amount.", "Describe consistency and symptoms.", "Use bei/mit/wegen/aufgrund.", "Practice adjective endings in nursing phrases."],
+        words: [
+          ["die Ernährung","nutrition","food intake"],["die Mahlzeit","meal","breakfast/lunch"],["der Appetit","appetite","good/reduced"],["die Kostform","diet texture","normal/soft/pureed"],["die Schluckstörung","swallowing disorder","dysphagia"],["die Übelkeit","nausea","feeling sick"],["das Erbrechen","vomiting","frequency"],["die Flüssigkeitsbilanz","fluid balance","intake/output"],["die Trinkmenge","amount drunk","ml per day"],["die Dehydration","dehydration","lack of fluid"],["die Ausscheidung","elimination","urine/stool"],["der Urin","urine","amount/color"],["der Stuhlgang","bowel movement","frequency"],["die Verstopfung","constipation","hard stool"],["der Durchfall","diarrhea","liquid stool"],["die Konsistenz","consistency","hard/soft/liquid"],["die Bauchschmerzen","abdominal pain","belly pain"],["die Blähungen","bloating","gas"],["die Inkontinenz","incontinence","loss of urine/stool"],["die Einfuhr/Ausfuhr","intake/output","fluid documentation"]
+        ],
+        verbs: [["essen","to eat"],["trinken","to drink"],["anreichen","to serve/assist"],["schlucken","to swallow"],["sich verschlucken","to choke"],["erbrechen","to vomit"],["ablehnen","to refuse"],["motivieren","to motivate"],["bilanzieren","to record fluids"],["dokumentieren","to document"],["ausscheiden","to excrete"],["wasserlassen","to urinate"],["abführen","to have bowel movement"],["leiden an","to suffer from"],["klagen über","to complain of"],["beobachten","to observe"],["kontrollieren","to check"],["anpassen","to adjust"],["informieren","to inform"],["fördern","to promote"]],
+        cases: ["Herr Brandt verschluckt sich beim Trinken von Wasser und hustet nach dem Schlucken.", "Frau Sommer trinkt seit dem Morgen nur 350 ml. Die Mundschleimhaut wirkt trocken.", "Herr Yildiz hatte seit drei Tagen keinen Stuhlgang und klagt über Bauchschmerzen."],
+        quiz: [
+          ["Hilfe bei ___ Nahrungsaufnahme.","der",["die","der","den"]],
+          ["Wegen ___ Trinkmenge wird dokumentiert.","geringer",["geringer","geringe","geringen"]],
+          ["Die Patientin hat eine ___ Mundschleimhaut.","trockene",["trockene","trockener","trockenes"]],
+          ["Bei Schluckstörung erhält der Patient ___ Kost.","pürierte",["pürierte","pürierter","püriertes"]],
+          ["Die Patientin trinkt Tee ___ Unterstützung.","mit",["mit","wegen","bei"]],
+          ["Herr Brandt verschluckt sich ___ Trinken.","beim",["beim","bei die","mit der"]],
+          ["Ziel ist ein ___ Stuhlgang.","weichen",["weicher","weichen","weiche"]],
+          ["Der Bauch wirkt ___.","gespannt",["gespannte","gespannt","gespannten"]]
+        ],
+        writing: "Write a Pflegebericht about nutrition, fluids, or elimination. Include at least three adjective phrases.",
+        master: "Frau Sommer trinkt seit dem Morgen nur 350 ml. Die Mundschleimhaut wirkt trocken. Wegen der geringen Flüssigkeitsaufnahme besteht ein Risiko für Dehydration. Die Patientin wird regelmäßig zum Trinken motiviert. Die Trinkmenge wird weiter dokumentiert. Getränke werden sichtbar bereitgestellt. Bei weiterer geringer Flüssigkeitsaufnahme wird die Pflegefachkraft informiert."
+      },
+      {
+        title: "Week 5",
+        topic: "Pflegeplanung",
+        grammar: "Nominalisierung and connectors",
+        printable: "week-5-printable.html",
+        image: photos[1],
+        method: ["Problem: what is difficult?", "Resource: what can the patient do?", "Goal: what should improve?", "Measure: what will nursing do?"],
+        words: [
+          ["die Pflegeplanung","care planning","structured plan"],["das Pflegeproblem","nursing problem","difficulty/risk"],["die Ressource","resource","remaining ability"],["das Pflegeziel","care goal","desired outcome"],["die Pflegemaßnahme","care intervention","nursing action"],["die Evaluation","evaluation","check result"],["die Priorität","priority","most urgent"],["das Risiko","risk","danger"],["die Gefährdung","endangerment","risk state"],["die Einschränkung","limitation","reduced ability"],["die Selbstständigkeit","independence","self-care"],["die Mobilität","mobility","movement"],["die Motivation","motivation","willingness"],["die Compliance","cooperation","participation"],["die Anleitung","instruction","teaching"],["die Beratung","counseling","advice"],["die Beobachtung","observation","monitoring"],["die Unterstützung","support","assistance"],["die Förderung","promotion","encouraging ability"],["die Erhaltung","maintenance","keeping stable"]
+        ],
+        verbs: [["planen","to plan"],["erkennen","to identify"],["formulieren","to formulate"],["festlegen","to define"],["durchführen","to carry out"],["evaluieren","to evaluate"],["beobachten","to observe"],["einschätzen","to assess"],["fördern","to promote"],["erhalten","to maintain"],["unterstützen","to support"],["anleiten","to instruct"],["beraten","to advise"],["motivieren","to motivate"],["reduzieren","to reduce"],["vermeiden","to avoid"],["verbessern","to improve"],["sichern","to secure"],["kontrollieren","to check"],["dokumentieren","to document"]],
+        cases: ["Herr Vogel ist nach einem Sturz unsicher beim Gehen. Er kann kurze Strecken mit Rollator gehen.", "Frau Martin isst wenig und hat in zwei Wochen zwei Kilogramm abgenommen. Sie mag süße Speisen.", "Herr Becker ist bettlägerig und hat gerötete Hautstellen am Sakralbereich. Regelmäßige Lagerung wird akzeptiert."],
+        quiz: [
+          ["Patientin isst wenig = ___ Nahrungsaufnahme.","geringe",["geringe","geringer","geringen"]],
+          ["Patient geht unsicher = ___ Mobilität.","eingeschränkte",["eingeschränkte","eingeschränkter","eingeschränktes"]],
+          ["___ der Sturzgefahr wird der Patient begleitet.","aufgrund",["Aufgrund","Damit","Ob"]],
+          ["Der Patient wird angeleitet, ___ er Transfers sicherer durchführt.","damit",["damit","weil","obwohl"]],
+          ["Maßnahme ___ Förderung der Mobilität.","zur",["zur","zum","bei der"]],
+          ["Ziel: Verbesserung ___ Nahrungsaufnahme.","der",["der","die","den"]],
+          ["___ Lagerung wird durchgeführt.","regelmäßige",["Regelmäßige","Regelmäßiger","Regelmäßigen"]],
+          ["Druckstellen vermeiden = ___ von Druckstellen.","vermeidung",["Vermeidung","Vermeiden","Vermeidete"]]
+        ],
+        writing: "Choose one case. Write Pflegeproblem, Ressource, Pflegeziel, Pflegemaßnahmen, and Evaluation.",
+        master: "Pflegeproblem: Bei Herrn Vogel besteht aufgrund unsicherer Mobilität ein erhöhtes Sturzrisiko. Ressource: Er kann kurze Strecken mit dem Rollator gehen. Pflegeziel: Herr Vogel führt Transfers innerhalb einer Woche sicherer durch. Pflegemaßnahmen: Transfers werden begleitet, der Patient wird zur Nutzung des Rollators angeleitet und Stolperquellen werden entfernt. Evaluation: Die Transfersicherheit wird täglich beobachtet und dokumentiert."
+      },
+      {
+        title: "Week 6",
+        topic: "Exam Simulation and Final Writing",
+        grammar: "Mixed review",
+        printable: "week-6-printable.html",
+        image: photos[2],
+        method: ["Read the task carefully.", "Mark problems, resources, risks, and measures.", "Write Pflegebericht first.", "Then write Pflegeplanung and Übergabe."],
+        words: [
+          ["die Fallbeschreibung","case description","exam text"],["die Aufgabenstellung","task instruction","what to answer"],["die Ausgangssituation","initial situation","background"],["die Beobachtung","observation","what you see"],["die Veränderung","change","new symptom"],["die Auffälligkeit","abnormality","not normal"],["die Ressource","resource","ability"],["das Risiko","risk","danger"],["die Priorität","priority","most urgent"],["die Intervention","intervention","care measure"],["die Begründung","justification","why"],["die Dokumentation","documentation","written record"],["die Evaluation","evaluation","check result"],["die Übergabe","handover","shift report"],["die Mobilität","mobility","movement"],["die Flüssigkeitsaufnahme","fluid intake","drinking"],["die Hautbeobachtung","skin observation","redness/wounds"],["die Schmerzeinschätzung","pain assessment","pain scale"],["die Orientierung","orientation","time/place/person"],["der Allgemeinzustand","general condition","stable/reduced"]
+        ],
+        verbs: [["analysieren","to analyze"],["markieren","to mark"],["zuordnen","to assign"],["begründen","to justify"],["priorisieren","to prioritize"],["beschreiben","to describe"],["einschätzen","to assess"],["beobachten","to observe"],["informieren","to inform"],["dokumentieren","to document"],["unterstützen","to support"],["anleiten","to instruct"],["motivieren","to motivate"],["kontrollieren","to check"],["evaluieren","to evaluate"],["formulieren","to formulate"],["vergleichen","to compare"],["ableiten","to derive"],["zusammenfassen","to summarize"],["übergeben","to hand over"]],
+        cases: ["Frau Adler, 82 Jahre, wurde nach einem Sturz im Badezimmer aufgenommen. Sie klagt über Schmerzen im rechten Bein (6/10) und steht beim Transfer unsicher. Seit dem Morgen hat sie nur 400 ml getrunken. Beim Waschen kann sie Gesicht und Oberkörper selbst übernehmen, benötigt aber Hilfe beim Rücken und beim Anziehen. Am Sakralbereich ist eine leichte Rötung sichtbar. Sie ist zeitlich orientiert, fragt aber mehrfach nach der Klingel und möchte selbstständig bleiben."],
+        quiz: [
+          ["Die Pflegekraft hilft ___ Patientin.","der",["die","der","den"]],
+          ["Die Trinkmenge wird dokumentiert, ___ sie gering ist.","weil",["weil","dass","ob"]],
+          ["Die Rötung ___ beobachtet.","wurde",["wurde","hat","konnte"]],
+          ["___ Flüssigkeitsaufnahme.","geringe",["geringe","geringer","geringen"]],
+          ["Frau Adler sagt, ___ sie selbstständig bleiben möchte.","dass",["dass","weil","wenn"]],
+          ["Die Pflegekraft unterstützt ___ Transfer.","den",["der","den","dem"]],
+          ["___ der Rötung wird die Haut beobachtet.","aufgrund",["Aufgrund","Damit","Ob"]],
+          ["Anleitung ___ Klingelnutzung.","zur",["zur","zum","bei den"]]
+        ],
+        writing: "Write the final answer: Pflegebericht + Pflegeplanung + Übergabe for Frau Adler.",
+        master: "Frau Adler wurde nach einem Sturz im Badezimmer aufgenommen. Sie klagt über Schmerzen im rechten Bein mit 6/10 und steht beim Transfer unsicher. Seit dem Morgen hat sie nur 400 ml getrunken. Beim Waschen übernimmt sie Gesicht und Oberkörper selbst, benötigt jedoch Hilfe beim Rücken und beim Anziehen. Am Sakralbereich ist eine leichte Rötung sichtbar. Aufgrund der unsicheren Mobilität besteht ein erhöhtes Sturzrisiko. Die Patientin wird beim Transfer begleitet, zur Klingelnutzung angeleitet und zur Flüssigkeitsaufnahme motiviert. Die Haut wird weiter beobachtet und die Maßnahmen werden dokumentiert."
+      }
+    ];
+
+    const views = [
+      ["overview", "Overview"],
+      ["vocab", "20 Words"],
+      ["verbs", "20 Verbs"],
+      ["reading", "Reading"],
+      ["grammar", "Grammar Quiz"],
+      ["writing", "Writing"],
+      ["master", "Master Answers"],
+      ["score", "Skill Check"]
+    ];
+
+    let currentWeek = 0;
+    let currentView = "overview";
+    const scores = weeks.map(() => ({ reading: 3, grammar: 3, vocab: 3, writing: 3 }));
+
+    const weekList = document.getElementById("weekList");
+    const viewTabs = document.getElementById("viewTabs");
+    const weekHeader = document.getElementById("weekHeader");
+    const viewContent = document.getElementById("viewContent");
+
+    function renderWeekButtons() {
+      weekList.innerHTML = weeks.map((week, index) => `
+        <button class="week-button ${index === currentWeek ? "active" : ""}" data-week="${index}">
+          <strong>${week.title}</strong><br><span>${week.topic}</span>
+        </button>
+      `).join("");
+      weekList.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          currentWeek = Number(button.dataset.week);
+          currentView = "overview";
+          render();
+        });
+      });
+    }
+
+    function renderTabs() {
+      viewTabs.innerHTML = views.map(([id, label]) => `
+        <button class="view-tab ${id === currentView ? "active" : ""}" data-view="${id}">${label}</button>
+      `).join("");
+      viewTabs.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          currentView = button.dataset.view;
+          render();
+        });
+      });
+    }
+
+    function renderHeader() {
+      const week = weeks[currentWeek];
+      weekHeader.innerHTML = `
+        <div class="week-hero">
+          <div>
+            <div class="kicker">${week.title}</div>
+            <h2>${week.topic}</h2>
+            <p><strong>Grammar focus:</strong> ${week.grammar}</p>
+            <div class="meta-grid">
+              <div class="card"><strong>Learning load</strong><br>20 words/phrases + 20 verbs</div>
+              <div class="card"><strong>Output</strong><br>Reading notes, writing task, handover, master answer</div>
+            </div>
+            <div class="actions">
+              <a class="link-button ghost" href="${week.printable}">Printable workbook</a>
+              <button class="ghost" onclick="window.print()">Print current view</button>
+            </div>
+          </div>
+          <div class="week-image"><img src="${week.image}" alt="${week.topic}"></div>
+        </div>
+      `;
+    }
+
+    function splitRows(items) {
+      const half = Math.ceil(items.length / 2);
+      return [items.slice(0, half), items.slice(half)];
+    }
+
+    function renderTable(items, type) {
+      const chunks = splitRows(items);
+      return `<div class="vocab-table">${chunks.map(chunk => `
+        <table>
+          <thead><tr><th>German</th><th>English</th>${type === "words" ? "<th>Use</th>" : ""}</tr></thead>
+          <tbody>${chunk.map(row => `
+            <tr><td>${row[0]}</td><td>${row[1]}</td>${type === "words" ? `<td>${row[2]}</td>` : ""}</tr>
+          `).join("")}</tbody>
+        </table>
+      `).join("")}</div>`;
+    }
+
+    function renderOverview(week) {
+      return `
+        <h3>Learning Method</h3>
+        <div class="grid-2">${week.method.map(item => `<div class="card">${item}</div>`).join("")}</div>
+        <div class="note"><strong>How to use this week:</strong> Study the word tables, read the case notes, do the grammar quiz, write your answer, then compare with the master answer.</div>
+      `;
+    }
+
+    function renderReading(week) {
+      return `
+        <h3>Reading Cases</h3>
+        ${week.cases.map((text, index) => `<div class="case-card"><span class="tag">Text ${index + 1}</span><p>${text}</p></div>`).join("")}
+        <div class="grid-2">
+          <div><label>Problems / symptoms</label><textarea placeholder="Write the problems here..."></textarea></div>
+          <div><label>Resources</label><textarea placeholder="Write resources here..."></textarea></div>
+          <div><label>Risks</label><textarea placeholder="Write risks here..."></textarea></div>
+          <div><label>Measures</label><textarea placeholder="Write nursing measures here..."></textarea></div>
+        </div>
+      `;
+    }
+
+    function renderQuiz(week) {
+      return `
+        <h3>Grammar Quiz</h3>
+        ${week.quiz.map((q, index) => `
+          <div class="quiz-card" data-answer="${q[1]}">
+            <strong>${index + 1}. ${q[0]}</strong>
+            <div class="options">${q[2].map(option => `<button>${option}</button>`).join("")}</div>
+            <div class="feedback"></div>
+          </div>
+        `).join("")}
+        <div class="progress"><span id="grammarProgress"></span></div>
+        <p id="grammarScore">Grammar score: 0 / ${week.quiz.length}</p>
+      `;
+    }
+
+    function renderWriting(week) {
+      return `
+        <h3>Writing Task</h3>
+        <div class="note">${week.writing}</div>
+        <label>Your answer</label>
+        <textarea id="writingBox" placeholder="Write your German answer here..."></textarea>
+        <div class="actions">
+          <button class="plain" id="saveWriting">Save writing in this browser</button>
+          <button class="primary" id="copySummary">Create summary for correction</button>
+        </div>
+        <label>Summary to send me</label>
+        <textarea id="summaryBox" readonly></textarea>
+      `;
+    }
+
+    function renderMaster(week) {
+      return `
+        <h3>Master Answer</h3>
+        <div class="answer-card">${week.master}</div>
+        <h3>Correction Checklist</h3>
+        <table>
+          <tbody>
+            <tr><td>Content</td><td>Did you include problem, resource, risk, and measure?</td></tr>
+            <tr><td>Grammar</td><td>Did you use this week’s grammar focus correctly?</td></tr>
+            <tr><td>Nursing style</td><td>Is your language objective and professional?</td></tr>
+            <tr><td>Vocabulary</td><td>Did you use at least 5 nursing words from the week?</td></tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderScore() {
+      const score = scores[currentWeek];
+      return `
+        <h3>Skill Check</h3>
+        <div class="score-grid">
+          ${Object.entries(score).map(([key, value]) => `
+            <div class="card">
+              <label>${key[0].toUpperCase() + key.slice(1)}</label>
+              <input type="range" min="1" max="5" value="${value}" data-score="${key}">
+              <output>${value}</output>
+            </div>
+          `).join("")}
+        </div>
+        <div class="answer-card"><strong id="scoreResult"></strong><p id="scoreAdvice"></p></div>
+      `;
+    }
+
+    function renderContent() {
+      const week = weeks[currentWeek];
+      if (currentView === "overview") viewContent.innerHTML = renderOverview(week);
+      if (currentView === "vocab") viewContent.innerHTML = `<h3>20 Words and Phrases</h3>${renderTable(week.words, "words")}`;
+      if (currentView === "verbs") viewContent.innerHTML = `<h3>20 Verbs</h3>${renderTable(week.verbs, "verbs")}`;
+      if (currentView === "reading") viewContent.innerHTML = renderReading(week);
+      if (currentView === "grammar") viewContent.innerHTML = renderQuiz(week);
+      if (currentView === "writing") viewContent.innerHTML = renderWriting(week);
+      if (currentView === "master") viewContent.innerHTML = renderMaster(week);
+      if (currentView === "score") viewContent.innerHTML = renderScore();
+
+      attachViewHandlers();
+    }
+
+    function attachViewHandlers() {
+      document.querySelectorAll(".quiz-card").forEach(card => {
+        card.querySelectorAll("button").forEach(button => {
+          button.addEventListener("click", () => {
+            const answer = card.dataset.answer.toLowerCase();
+            const isCorrect = button.textContent.trim().toLowerCase() === answer;
+            card.querySelectorAll("button").forEach(option => option.classList.remove("correct", "wrong"));
+            button.classList.add(isCorrect ? "correct" : "wrong");
+            card.dataset.correct = String(isCorrect);
+            const feedback = card.querySelector(".feedback");
+            feedback.className = `feedback show ${isCorrect ? "good" : "bad"}`;
+            feedback.textContent = isCorrect ? "Correct." : `Correct answer: ${card.dataset.answer}`;
+            updateGrammarScore();
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-score]").forEach(slider => {
+        slider.addEventListener("input", () => {
+          scores[currentWeek][slider.dataset.score] = Number(slider.value);
+          slider.parentElement.querySelector("output").textContent = slider.value;
+          updateScore();
+        });
+      });
+
+      const saveWriting = document.getElementById("saveWriting");
+      if (saveWriting) {
+        const key = `nursing-course-week-${currentWeek + 1}-writing`;
+        const box = document.getElementById("writingBox");
+        box.value = localStorage.getItem(key) || "";
+        saveWriting.addEventListener("click", () => {
+          localStorage.setItem(key, box.value);
+          alert("Writing saved in this browser.");
+        });
+      }
+
+      const copySummary = document.getElementById("copySummary");
+      if (copySummary) {
+        copySummary.addEventListener("click", () => {
+          document.getElementById("summaryBox").value = [
+            `${weeks[currentWeek].title} - ${weeks[currentWeek].topic}`,
+            "",
+            "My writing:",
+            document.getElementById("writingBox").value || "[empty]",
+            "",
+            "Please correct grammar, nursing vocabulary, and professional style."
+          ].join("\n");
+        });
+      }
+
+      updateScore();
+    }
+
+    function updateGrammarScore() {
+      const cards = [...document.querySelectorAll(".quiz-card")];
+      const correct = cards.filter(card => card.dataset.correct === "true").length;
+      const progress = document.getElementById("grammarProgress");
+      const label = document.getElementById("grammarScore");
+      if (!progress || !label || !cards.length) return;
+      progress.style.width = `${(correct / cards.length) * 100}%`;
+      label.textContent = `Grammar score: ${correct} / ${cards.length}`;
+      if (correct > 0) {
+        scores[currentWeek].grammar = Math.max(1, Math.round((correct / cards.length) * 5));
+        updateScore();
+      }
+    }
+
+    function updateScore() {
+      const score = scores[currentWeek];
+      const values = Object.values(score);
+      const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+      document.getElementById("scoreLabel").textContent = `Current week average: ${average.toFixed(1)} / 5`;
+      document.getElementById("scoreBar").style.width = `${(average / 5) * 100}%`;
+      const result = document.getElementById("scoreResult");
+      const advice = document.getElementById("scoreAdvice");
+      if (result) {
+        result.textContent = `Average skill level: ${average.toFixed(1)} / 5`;
+        advice.textContent = average >= 4 ? "Strong result. Try the writing task without looking at the master answer." : average < 2.5 ? "Use shorter sentences and repeat the vocabulary table before writing." : "Good start. Focus on grammar accuracy and objective nursing style.";
+      }
+    }
+
+    function render() {
+      renderWeekButtons();
+      renderTabs();
+      renderHeader();
+      renderContent();
+    }
+
+    document.getElementById("startCourse").addEventListener("click", () => {
+      currentWeek = 0;
+      currentView = "overview";
+      render();
+      document.getElementById("app").scrollIntoView({ behavior: "smooth" });
+    });
+
+    render();
+  </script>
+</body>
+</html>

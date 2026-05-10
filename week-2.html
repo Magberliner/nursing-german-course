@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nursing German Course - Week 2</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #5a6877;
+      --paper: #f4f7f6;
+      --surface: #ffffff;
+      --line: #d6dee5;
+      --blue: #205b8c;
+      --teal: #18736c;
+      --rose: #a74158;
+      --gold: #b27a22;
+      --good: #1d7a4e;
+      --bad: #b23d3d;
+      --soft-blue: #e8f2fa;
+      --soft-teal: #e6f4f2;
+      --soft-rose: #faedf0;
+      --soft-gold: #fff4db;
+      --soft-gray: #f8fafb;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    header {
+      color: white;
+      background: linear-gradient(135deg, rgba(32, 91, 140, .98), rgba(167, 65, 88, .92));
+      padding: 30px 20px 26px;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: 0; }
+    h1 { font-size: clamp(2.1rem, 4vw, 4.1rem); max-width: 760px; }
+    h2 { font-size: clamp(1.55rem, 2.2vw, 2.25rem); margin-bottom: 10px; }
+    h3 { font-size: 1.08rem; margin: 18px 0 8px; }
+    p { margin: 0 0 12px; }
+
+    .subtitle { color: rgba(255,255,255,.9); font-size: 1.08rem; max-width: 720px; margin: 16px 0 20px; }
+    .kicker { color: var(--teal); text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; font-weight: 900; margin-bottom: 8px; }
+    header .kicker { color: rgba(255,255,255,.78); }
+
+    button, .link-button {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 14px;
+      min-height: 42px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary { background: var(--rose); color: white; }
+    .secondary { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.45); color: white; }
+    .plain { border-color: var(--line); background: var(--soft-gray); color: var(--ink); }
+    .hero-tools, .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    .hero-board {
+      background: rgba(255,255,255,.95);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 20px 55px rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.55);
+    }
+
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .photo-strip img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .page-preview {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: white;
+    }
+
+    .preview-row {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid #ecf0f3;
+    }
+
+    .preview-row:first-child { border-top: 0; }
+    .num { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: white; background: var(--blue); font-weight: 900; }
+
+    main { padding: 22px 20px 46px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    nav {
+      position: sticky;
+      top: 12px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    nav button {
+      width: 100%;
+      justify-content: flex-start;
+      background: transparent;
+      color: var(--ink);
+      border-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    nav button[aria-selected="true"] {
+      color: var(--blue);
+      background: var(--soft-blue);
+      border-color: #c7ddec;
+    }
+
+    .panel {
+      display: none;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      min-height: 640px;
+    }
+
+    .panel.active { display: block; }
+
+    .grid-2, .vocab-lists, .task-grid, .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .score-grid { grid-template-columns: repeat(4, minmax(150px, 1fr)); }
+
+    .card, .note, .case-card, .grammar-box, .feedback-box, .quiz-item, .gap-item, .match-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--soft-gray);
+    }
+
+    .note { background: var(--soft-gold); border-color: #ead3a5; }
+    .grammar-box { background: var(--soft-blue); border-color: #bfd8ea; }
+    .case-card { background: white; border-left: 5px solid var(--rose); margin: 14px 0; }
+    .tag { display: inline-flex; min-height: 26px; padding: 3px 8px; border-radius: 999px; background: var(--soft-blue); color: var(--blue); font-size: .82rem; font-weight: 800; margin: 0 6px 8px 0; }
+
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .94rem; }
+    th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #eef4f8; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: white;
+    }
+
+    textarea { min-height: 150px; resize: vertical; }
+    label { display: block; font-weight: 850; margin: 12px 0 6px; }
+
+    .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .options button { border-color: var(--line); background: #fbfcfd; color: var(--ink); }
+    .options button.correct { border-color: var(--good); background: #e7f4ed; color: var(--good); }
+    .options button.wrong { border-color: var(--bad); background: #fbecec; color: var(--bad); }
+
+    .feedback { display: none; margin-top: 10px; border-radius: 8px; padding: 10px; border: 1px solid var(--line); background: var(--soft-gray); }
+    .feedback.show.good { display: block; border-color: #bde1c9; background: #ecf8f1; color: #105d38; }
+    .feedback.show.bad { display: block; border-color: #efb8b8; background: #fff0f0; color: #8a2828; }
+
+    .gap-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(150px, 240px);
+      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .progress { height: 12px; border-radius: 999px; background: #e7ecef; overflow: hidden; margin: 12px 0 8px; }
+    .progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--rose), var(--gold), var(--teal)); transition: width .2s ease; }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    output { display: block; font-size: 2rem; color: var(--rose); font-weight: 900; }
+
+    .model-answer {
+      display: none;
+      border-left: 5px solid var(--teal);
+      background: #f2faf8;
+      padding: 14px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 14px;
+    }
+
+    .model-answer.show { display: block; }
+    .hidden { display: none; }
+    footer { color: var(--muted); padding: 0 20px 24px; }
+
+    @media (max-width: 920px) {
+      .hero, .layout, .grid-2, .vocab-lists, .task-grid { grid-template-columns: 1fr; }
+      nav { position: static; }
+      .score-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .score-grid, .gap-row, .photo-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="kicker">Week 2</div>
+        <h1>Vital Signs, Pain, and Symptoms</h1>
+        <p class="subtitle">This week trains reading and writing for patient observations: vital signs, pain assessment, symptoms, and Nebensätze with weil, dass, wenn, obwohl.</p>
+        <div class="hero-tools">
+          <a class="link-button secondary" href="index.html">Back to Week 1</a>
+          <a class="link-button secondary" href="week-2-printable.html">Printable Workbook</a>
+          <button class="primary" data-target="method">Start Week 2</button>
+        </div>
+      </div>
+      <div class="hero-board">
+        <div class="photo-strip">
+          <img src="https://images.unsplash.com/photo-1758691462858-f1286e5daf40?auto=format&fit=crop&w=700&q=80" alt="Healthcare consultation">
+          <img src="https://images.pexels.com/photos/6129141/pexels-photo-6129141.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Nurse in a clinic corridor">
+          <img src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&w=700&q=80" alt="Nurse with elderly patient">
+        </div>
+        <div class="page-preview">
+          <div class="preview-row"><span class="num">1</span><span>20 words/phrases + 20 verbs with English</span></div>
+          <div class="preview-row"><span class="num">2</span><span>Reading: pain, fever, dizziness, low fluid intake</span></div>
+          <div class="preview-row"><span class="num">3</span><span>Grammar: weil, dass, wenn, obwohl in nursing sentences</span></div>
+          <div class="preview-row"><span class="num">4</span><span>Writing: observation note and Pflegebericht</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap layout">
+      <nav aria-label="Week 2 sections">
+        <button data-target="method" aria-selected="true">1. Method</button>
+        <button data-target="vocab">2. 20 + 20 Words</button>
+        <button data-target="quiz">3. Vocabulary Quiz</button>
+        <button data-target="reading">4. Reading</button>
+        <button data-target="grammar">5. Grammar</button>
+        <button data-target="writing">6. Writing</button>
+        <button data-target="handover">7. Handover</button>
+        <button data-target="test">8. Skill Check</button>
+        <button data-target="master">9. Master Answers</button>
+      </nav>
+
+      <div>
+        <section class="panel active" id="method">
+          <div class="kicker">Learning method</div>
+          <h2>How to study Week 2</h2>
+          <p>Week 2 is about exact observation. In nursing school, you must read a situation, identify changes, connect symptoms to possible risks, and document objectively.</p>
+          <div class="grid-2">
+            <div class="card"><strong>Read numbers correctly</strong><br>Temperature, pulse, blood pressure, breathing, oxygen saturation, pain scale.</div>
+            <div class="card"><strong>Separate observation and interpretation</strong><br>Observation: Patient schwitzt. Interpretation: possible fever or pain.</div>
+            <div class="card"><strong>Use connectors</strong><br>weil, dass, wenn, obwohl help you explain reason, report information, and conditions.</div>
+            <div class="card"><strong>Write objectively</strong><br>Avoid “not good”. Use measurable and observable information.</div>
+          </div>
+          <div class="note"><strong>Week 2 target:</strong> Write a short nursing report about pain and vital signs using at least two Nebensätze.</div>
+          <div class="actions"><button class="primary" data-target="vocab">Go to 20 + 20 Words</button></div>
+        </section>
+
+        <section class="panel" id="vocab">
+          <div class="kicker">Vocabulary</div>
+          <h2>Week 2 core vocabulary: 20 words and phrases</h2>
+          <div class="vocab-lists">
+            <table>
+              <thead><tr><th>German</th><th>English</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td>die Vitalzeichen</td><td>vital signs</td><td>Temperatur, Puls, Blutdruck</td></tr>
+                <tr><td>die Körpertemperatur</td><td>body temperature</td><td>erhöht, normal, subfebril</td></tr>
+                <tr><td>der Puls</td><td>pulse</td><td>regelmäßig, schnell, schwach</td></tr>
+                <tr><td>der Blutdruck</td><td>blood pressure</td><td>hoch, niedrig, stabil</td></tr>
+                <tr><td>die Atmung</td><td>breathing/respiration</td><td>ruhig, flach, beschleunigt</td></tr>
+                <tr><td>die Sauerstoffsättigung</td><td>oxygen saturation</td><td>SpO2 in Prozent</td></tr>
+                <tr><td>die Schmerzskala</td><td>pain scale</td><td>0 bis 10</td></tr>
+                <tr><td>die Schmerzlokalisation</td><td>pain location</td><td>wo Schmerzen sind</td></tr>
+                <tr><td>die Schmerzausstrahlung</td><td>pain radiation</td><td>Schmerz zieht in Arm/Rücken</td></tr>
+                <tr><td>die Übelkeit</td><td>nausea</td><td>Patientin fühlt sich übel</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>German</th><th>English</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td>der Schwindel</td><td>dizziness</td><td>beim Aufstehen</td></tr>
+                <tr><td>die Schwäche</td><td>weakness</td><td>allgemein oder lokal</td></tr>
+                <tr><td>die Atemnot</td><td>shortness of breath</td><td>bei Belastung oder in Ruhe</td></tr>
+                <tr><td>der Husten</td><td>cough</td><td>trocken, produktiv</td></tr>
+                <tr><td>der Auswurf</td><td>sputum</td><td>klar, gelblich, blutig</td></tr>
+                <tr><td>die Flüssigkeitsaufnahme</td><td>fluid intake</td><td>zu gering, ausreichend</td></tr>
+                <tr><td>die Ausscheidung</td><td>excretion/output</td><td>Urin, Stuhl</td></tr>
+                <tr><td>die Hautfarbe</td><td>skin color</td><td>blass, gerötet, zyanotisch</td></tr>
+                <tr><td>der Allgemeinzustand</td><td>general condition</td><td>reduziert, stabil</td></tr>
+                <tr><td>die Verschlechterung</td><td>deterioration</td><td>Zustand wird schlechter</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Week 2 verb bank: 20 verbs</h2>
+          <div class="vocab-lists">
+            <table>
+              <thead><tr><th>Verb</th><th>English</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td>messen</td><td>to measure</td><td>Ich messe den Blutdruck.</td></tr>
+                <tr><td>kontrollieren</td><td>to check</td><td>Sie kontrolliert die Vitalzeichen.</td></tr>
+                <tr><td>beobachten</td><td>to observe</td><td>Wir beobachten die Atmung.</td></tr>
+                <tr><td>einschätzen</td><td>to assess</td><td>Ich schätze die Schmerzen ein.</td></tr>
+                <tr><td>angeben</td><td>to state/report</td><td>Der Patient gibt Schmerzen an.</td></tr>
+                <tr><td>klagen über</td><td>to complain of</td><td>Sie klagt über Übelkeit.</td></tr>
+                <tr><td>berichten über</td><td>to report about</td><td>Er berichtet über Schwindel.</td></tr>
+                <tr><td>ausstrahlen</td><td>to radiate</td><td>Der Schmerz strahlt in den Rücken aus.</td></tr>
+                <tr><td>atmen</td><td>to breathe</td><td>Die Patientin atmet flach.</td></tr>
+                <tr><td>husten</td><td>to cough</td><td>Der Patient hustet produktiv.</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>Verb</th><th>English</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td>schwitzen</td><td>to sweat</td><td>Die Patientin schwitzt stark.</td></tr>
+                <tr><td>frieren</td><td>to feel cold/shiver</td><td>Der Patient friert.</td></tr>
+                <tr><td>trinken</td><td>to drink</td><td>Sie trinkt wenig.</td></tr>
+                <tr><td>ausscheiden</td><td>to excrete/pass</td><td>Der Patient scheidet wenig Urin aus.</td></tr>
+                <tr><td>sich verschlechtern</td><td>to deteriorate</td><td>Der Zustand verschlechtert sich.</td></tr>
+                <tr><td>sich verbessern</td><td>to improve</td><td>Die Schmerzen verbessern sich.</td></tr>
+                <tr><td>weiterleiten</td><td>to pass on/report</td><td>Ich leite die Information weiter.</td></tr>
+                <tr><td>informieren</td><td>to inform</td><td>Sie informiert die Pflegefachkraft.</td></tr>
+                <tr><td>dokumentieren</td><td>to document</td><td>Ich dokumentiere die Werte.</td></tr>
+                <tr><td>reagieren auf</td><td>to respond to</td><td>Der Patient reagiert auf Ansprache.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="actions">
+            <button class="plain" id="readWords">Read vocabulary aloud</button>
+            <button class="primary" data-target="quiz">Go to Quiz</button>
+          </div>
+        </section>
+
+        <section class="panel" id="quiz">
+          <div class="kicker">Vocabulary quiz</div>
+          <h2>Practice meanings and phrases</h2>
+          <div class="match-item" data-answer="B" data-kind="match"><strong>1. Die Sauerstoffsättigung liegt bei 91 Prozent.</strong><div class="options"><button>A: blood pressure is high</button><button>B: oxygen saturation is 91%</button><button>C: body temperature is low</button></div><div class="feedback"></div></div>
+          <div class="match-item" data-answer="A" data-kind="match"><strong>2. Der Schmerz strahlt in den linken Arm aus.</strong><div class="options"><button>A: pain radiates into the left arm</button><button>B: pain is gone</button><button>C: pulse is regular</button></div><div class="feedback"></div></div>
+          <div class="match-item" data-answer="C" data-kind="match"><strong>3. Die Patientin klagt über Übelkeit.</strong><div class="options"><button>A: she is thirsty</button><button>B: she has a cough</button><button>C: she complains of nausea</button></div><div class="feedback"></div></div>
+          <div class="match-item" data-answer="A" data-kind="match"><strong>4. Der Allgemeinzustand ist reduziert.</strong><div class="options"><button>A: general condition is reduced</button><button>B: condition is excellent</button><button>C: skin color is normal</button></div><div class="feedback"></div></div>
+          <div class="match-item" data-answer="B" data-kind="match"><strong>5. Die Flüssigkeitsaufnahme ist gering.</strong><div class="options"><button>A: high urine output</button><button>B: low fluid intake</button><button>C: productive cough</button></div><div class="feedback"></div></div>
+          <div class="match-item" data-answer="C" data-kind="match"><strong>6. Die Atmung ist beschleunigt.</strong><div class="options"><button>A: breathing is calm</button><button>B: breathing has stopped</button><button>C: breathing is accelerated</button></div><div class="feedback"></div></div>
+
+          <h3>Complete the phrase</h3>
+          <div class="gap-item" data-answer="vitalzeichen"><div class="gap-row"><span>1. Temperatur, Puls, Blutdruck und Atmung sind ___.</span><input type="text"></div><div class="feedback"></div></div>
+          <div class="gap-item" data-answer="schmerzskala"><div class="gap-row"><span>2. Schmerzen werden häufig mit der ___ von 0 bis 10 eingeschätzt.</span><input type="text"></div><div class="feedback"></div></div>
+          <div class="gap-item" data-answer="schwindel"><div class="gap-row"><span>3. Beim Aufstehen berichtet der Patient über ___.</span><input type="text"></div><div class="feedback"></div></div>
+          <div class="gap-item" data-answer="atemnot"><div class="gap-row"><span>4. Die Patientin bekommt bei Belastung schlecht Luft. Sie hat ___.</span><input type="text"></div><div class="feedback"></div></div>
+          <div class="gap-item" data-answer="auswurf"><div class="gap-row"><span>5. Beim produktiven Husten wird ___ beobachtet.</span><input type="text"></div><div class="feedback"></div></div>
+          <div class="gap-item" data-answer="verschlechterung"><div class="gap-row"><span>6. Wenn der Zustand schlechter wird, spricht man von einer ___.</span><input type="text"></div><div class="feedback"></div></div>
+          <div class="actions"><button class="plain" id="checkGaps">Check gap-fill</button><button class="primary" data-target="reading">Go to Reading</button></div>
+        </section>
+
+        <section class="panel" id="reading">
+          <div class="kicker">Reading</div>
+          <h2>Read three case notes</h2>
+          <div class="case-card"><span class="tag">Text 1</span><span class="tag">Pain</span><p>Herr Lehmann, 68 Jahre, klagt seit dem Morgen über Druckgefühl in der Brust. Er gibt Schmerzen von 7/10 auf der Schmerzskala an. Der Schmerz strahlt in den linken Arm aus. Die Haut wirkt blass und feucht. Die Pflegefachkraft wird informiert.</p></div>
+          <div class="case-card"><span class="tag">Text 2</span><span class="tag">Fever</span><p>Frau Krüger, 81 Jahre, wirkt abgeschlagen und friert. Die Körpertemperatur beträgt 38,6 °C. Der Puls ist beschleunigt. Sie trinkt seit dem Frühstück nur wenig. Die Flüssigkeitsaufnahme soll beobachtet und dokumentiert werden.</p></div>
+          <div class="case-card"><span class="tag">Text 3</span><span class="tag">Breathing</span><p>Frau Yilmaz, 74 Jahre, berichtet über Atemnot bei Belastung. Beim Gehen zum Bad atmet sie flach und beschleunigt. Die Sauerstoffsättigung liegt bei 91 Prozent. Nach kurzer Pause verbessert sich die Atmung.</p></div>
+
+          <h3>Find the information</h3>
+          <table>
+            <thead><tr><th>Question</th><th>Your answer</th></tr></thead>
+            <tbody>
+              <tr><td>Who has chest pain?</td><td><input id="read1" type="text"></td></tr>
+              <tr><td>Who has fever?</td><td><input id="read2" type="text"></td></tr>
+              <tr><td>Who has low oxygen saturation?</td><td><input id="read3" type="text"></td></tr>
+            </tbody>
+          </table>
+
+          <h3>Classify</h3>
+          <div class="task-grid">
+            <div class="card"><label for="symptomBox">Symptoms</label><textarea id="symptomBox" placeholder="Example: Brustschmerzen, Fieber, Atemnot ..."></textarea></div>
+            <div class="card"><label for="valueBox">Values</label><textarea id="valueBox" placeholder="Example: Schmerzen 7/10, Temperatur 38,6 °C ..."></textarea></div>
+            <div class="card"><label for="riskBox">Risks</label><textarea id="riskBox" placeholder="Example: mögliche kardiale Ursache, Exsikkose, Hypoxie ..."></textarea></div>
+            <div class="card"><label for="measureBox">Measures</label><textarea id="measureBox" placeholder="Example: Pflegefachkraft informieren, Werte kontrollieren ..."></textarea></div>
+          </div>
+          <div class="actions"><button class="plain" id="checkReading">Check reading names</button><button class="primary" data-target="grammar">Go to Grammar</button></div>
+          <div id="readingFeedback" class="feedback-box hidden"></div>
+        </section>
+
+        <section class="panel" id="grammar">
+          <div class="kicker">Grammar</div>
+          <h2>Nebensätze: weil, dass, wenn, obwohl</h2>
+          <div class="grammar-box">
+            <table>
+              <thead><tr><th>Connector</th><th>Meaning</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td>weil</td><td>because</td><td>Die Pflegefachkraft wird informiert, weil der Schmerz ausstrahlt.</td></tr>
+                <tr><td>dass</td><td>that</td><td>Der Patient sagt, dass ihm schwindelig ist.</td></tr>
+                <tr><td>wenn</td><td>if/when</td><td>Wenn die Werte schlechter werden, informiere ich die Pflegefachkraft.</td></tr>
+                <tr><td>obwohl</td><td>although</td><td>Obwohl Frau Krüger friert, ist die Temperatur erhöht.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="quiz-item" data-answer="weil" data-kind="quiz"><strong>1. Die Pflegefachkraft wird informiert, ___ der Schmerz ausstrahlt.</strong><div class="options"><button>weil</button><button>dass</button><button>wenn</button></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="dass" data-kind="quiz"><strong>2. Herr Lehmann gibt an, ___ die Schmerzen 7/10 betragen.</strong><div class="options"><button>obwohl</button><button>dass</button><button>weil</button></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="wenn" data-kind="quiz"><strong>3. ___ die Sauerstoffsättigung weiter sinkt, wird die Pflegefachkraft informiert.</strong><div class="options"><button>Wenn</button><button>Dass</button><button>Weil</button></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="obwohl" data-kind="quiz"><strong>4. ___ Frau Krüger friert, ist die Körpertemperatur erhöht.</strong><div class="options"><button>Obwohl</button><button>Dass</button><button>Wenn</button></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="dass" data-kind="quiz"><strong>5. Die Patientin berichtet, ___ sie bei Belastung Atemnot hat.</strong><div class="options"><button>weil</button><button>dass</button><button>wenn</button></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="weil" data-kind="quiz"><strong>6. Frau Krüger soll zum Trinken motiviert werden, ___ die Flüssigkeitsaufnahme gering ist.</strong><div class="options"><button>weil</button><button>dass</button><button>obwohl</button></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="wenn" data-kind="quiz"><strong>7. ___ der Patient erneut Brustschmerzen angibt, sollen die Vitalzeichen kontrolliert werden.</strong><div class="options"><button>Wenn</button><button>Dass</button><button>Obwohl</button></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="obwohl" data-kind="quiz"><strong>8. ___ die Atmung sich nach der Pause verbessert, bleibt die Patientin beobachtungspflichtig.</strong><div class="options"><button>Obwohl</button><button>Weil</button><button>Dass</button></div><div class="feedback"></div></div>
+          <div class="progress"><span id="grammarProgress"></span></div>
+          <p id="grammarScore">Grammar score: 0 / 8</p>
+          <div class="actions"><button class="primary" data-target="writing">Go to Writing</button></div>
+        </section>
+
+        <section class="panel" id="writing">
+          <div class="kicker">Writing</div>
+          <h2>Write an observation note</h2>
+          <p>Use Text 2 or Text 3. Write 7-9 sentences. Include values, symptoms, measures, and at least two Nebensätze.</p>
+          <div class="grid-2">
+            <div class="card"><strong>Sentence starters</strong><br>Die Patientin wirkt ...<br>Die Werte zeigen ...<br>Sie berichtet, dass ...<br>Da/weil ..., wird ...</div>
+            <div class="card"><strong>Professional style</strong><br>Use measurable data. Avoid “schlecht” alone. Write what you observed, measured, and did.</div>
+          </div>
+          <label for="pflegebericht">Your Pflegebericht</label>
+          <textarea id="pflegebericht" placeholder="Frau Krüger wirkt abgeschlagen ..."></textarea>
+          <div class="actions"><button class="plain" id="saveWriting">Save writing</button><button class="plain" id="showModel">Show model answer</button><button class="primary" data-target="handover">Go to Handover</button></div>
+          <div id="modelAnswer" class="model-answer"><strong>Model answer:</strong><p>Frau Krüger wirkt seit dem Morgen abgeschlagen und friert. Die Körpertemperatur beträgt 38,6 °C, der Puls ist beschleunigt. Seit dem Frühstück trinkt sie nur wenig. Da die Temperatur erhöht ist und die Flüssigkeitsaufnahme gering bleibt, werden die Vitalzeichen weiter kontrolliert. Die Patientin wird zum Trinken motiviert. Die Flüssigkeitsaufnahme wird beobachtet und dokumentiert. Wenn sich der Allgemeinzustand verschlechtert, wird die Pflegefachkraft informiert.</p></div>
+        </section>
+
+        <section class="panel" id="handover">
+          <div class="kicker">Speaking</div>
+          <h2>Short oral handover</h2>
+          <p>Prepare a handover about one patient from the reading texts.</p>
+          <label for="handoverText">Your handover</label>
+          <textarea id="handoverText" placeholder="Ich übergebe Frau Yilmaz, 74 Jahre alt. ..."></textarea>
+          <div class="actions"><button class="plain" id="readHandover">Read my handover aloud</button><button class="primary" data-target="test">Go to Skill Check</button></div>
+        </section>
+
+        <section class="panel" id="test">
+          <div class="kicker">Skill check</div>
+          <h2>Week 2 Test and personal score</h2>
+          <div class="score-grid">
+            <div class="card"><label for="scoreReading">Reading</label><input id="scoreReading" type="range" min="1" max="5" value="3"><output>3</output></div>
+            <div class="card"><label for="scoreGrammar">Grammar</label><input id="scoreGrammar" type="range" min="1" max="5" value="3"><output>3</output></div>
+            <div class="card"><label for="scoreVocab">Vocabulary</label><input id="scoreVocab" type="range" min="1" max="5" value="3"><output>3</output></div>
+            <div class="card"><label for="scoreWriting">Writing</label><input id="scoreWriting" type="range" min="1" max="5" value="3"><output>3</output></div>
+          </div>
+          <div class="feedback-box"><strong>Your result:</strong><p id="skillResult">Average skill level: 3.0 / 5</p><p id="skillAdvice">Good start. Focus on vital sign vocabulary and Nebensätze.</p></div>
+          <label for="summaryText">Summary to send me for correction</label>
+          <textarea id="summaryText" readonly></textarea>
+          <div class="actions"><button class="plain" id="createSummary">Create summary</button><button class="primary" data-target="master">Open Master Answers</button></div>
+        </section>
+
+        <section class="panel" id="master">
+          <div class="kicker">Master answers</div>
+          <h2>Answer key and model solutions</h2>
+          <h3>Vocabulary answers</h3>
+          <p>Meaning: 1 B, 2 A, 3 C, 4 A, 5 B, 6 C.</p>
+          <p>Gaps: Vitalzeichen, Schmerzskala, Schwindel, Atemnot, Auswurf, Verschlechterung.</p>
+          <h3>Reading master answer</h3>
+          <table>
+            <thead><tr><th>Category</th><th>Possible answer</th></tr></thead>
+            <tbody>
+              <tr><td>Symptoms</td><td>Brustschmerzen, ausstrahlender Schmerz, blasse feuchte Haut, Frieren, Abgeschlagenheit, Atemnot, flache beschleunigte Atmung.</td></tr>
+              <tr><td>Values</td><td>Schmerzen 7/10, Temperatur 38,6 °C, Sauerstoffsättigung 91 Prozent.</td></tr>
+              <tr><td>Risks</td><td>Mögliche akute Verschlechterung bei Brustschmerzen, Exsikkoserisiko bei geringer Flüssigkeitsaufnahme, Hypoxierisiko bei niedriger Sauerstoffsättigung.</td></tr>
+              <tr><td>Measures</td><td>Pflegefachkraft informieren, Vitalzeichen kontrollieren, Schmerzen einschätzen, Flüssigkeitsaufnahme dokumentieren, Atemnot beobachten, Pause ermöglichen.</td></tr>
+            </tbody>
+          </table>
+          <h3>Grammar answers</h3>
+          <p>1 weil, 2 dass, 3 Wenn, 4 Obwohl, 5 dass, 6 weil, 7 Wenn, 8 Obwohl.</p>
+          <h3>Master Pflegebericht</h3>
+          <div class="model-answer show"><p>Frau Yilmaz berichtet über Atemnot bei Belastung. Beim Gehen zum Bad atmet sie flach und beschleunigt. Die Sauerstoffsättigung liegt bei 91 Prozent. Nach einer kurzen Pause verbessert sich die Atmung. Obwohl sich die Atmung nach der Pause verbessert, bleibt die Patientin beobachtungspflichtig. Wenn die Sauerstoffsättigung weiter sinkt oder erneut Atemnot auftritt, wird die Pflegefachkraft informiert. Die Beobachtungen und Werte werden im Pflegebericht dokumentiert.</p></div>
+          <h3>Master Übergabe</h3>
+          <div class="model-answer show"><p>Ich übergebe Frau Yilmaz, 74 Jahre alt. Sie berichtet über Atemnot bei Belastung. Beim Weg zum Bad war die Atmung flach und beschleunigt, die Sauerstoffsättigung lag bei 91 Prozent. Nach kurzer Pause besserte sich die Atmung. Bitte beobachten Sie die Atmung weiter und informieren Sie die Pflegefachkraft, wenn die Sauerstoffsättigung erneut sinkt.</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="wrap">Week 2 nursing German material. Photos from Unsplash and Pexels.</div></footer>
+
+  <script>
+    const panels = [...document.querySelectorAll(".panel")];
+    const targetButtons = [...document.querySelectorAll("[data-target]")];
+    const quizItems = [...document.querySelectorAll("[data-kind='quiz']")];
+    const matchItems = [...document.querySelectorAll("[data-kind='match']")];
+
+    function showPanel(id) {
+      panels.forEach(panel => panel.classList.toggle("active", panel.id === id));
+      document.querySelectorAll("nav button").forEach(button => {
+        button.setAttribute("aria-selected", button.dataset.target === id ? "true" : "false");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    targetButtons.forEach(button => button.addEventListener("click", () => showPanel(button.dataset.target)));
+    function normalize(text) { return text.trim().toLowerCase().replace(/[.!:]/g, ""); }
+
+    function handleChoice(item, button) {
+      const answer = item.dataset.answer.toLowerCase();
+      const text = button.textContent.trim().toLowerCase();
+      const isCorrect = text === answer || text.startsWith(answer + ":") || text === answer.charAt(0).toLowerCase() || text.startsWith(answer);
+      item.querySelectorAll("button").forEach(option => option.classList.remove("correct", "wrong"));
+      button.classList.add(isCorrect ? "correct" : "wrong");
+      item.dataset.correct = String(isCorrect);
+      const feedback = item.querySelector(".feedback");
+      feedback.className = `feedback show ${isCorrect ? "good" : "bad"}`;
+      feedback.textContent = isCorrect ? "Correct." : `Not yet. Correct answer: ${item.dataset.answer}.`;
+      updateGrammarScore();
+    }
+
+    [...quizItems, ...matchItems].forEach(item => {
+      item.querySelectorAll("button").forEach(button => button.addEventListener("click", () => handleChoice(item, button)));
+    });
+
+    function updateGrammarScore() {
+      const correct = quizItems.filter(item => item.dataset.correct === "true").length;
+      const progress = document.getElementById("grammarProgress");
+      if (!progress) return;
+      document.getElementById("grammarScore").textContent = `Grammar score: ${correct} / ${quizItems.length}`;
+      progress.style.width = `${(correct / quizItems.length) * 100}%`;
+      if (correct > 0) {
+        document.getElementById("scoreGrammar").value = Math.max(1, Math.round((correct / quizItems.length) * 5));
+        refreshScores();
+      }
+    }
+
+    document.getElementById("checkGaps").addEventListener("click", () => {
+      document.querySelectorAll(".gap-item").forEach(item => {
+        const input = item.querySelector("input");
+        const isCorrect = normalize(input.value) === normalize(item.dataset.answer);
+        const feedback = item.querySelector(".feedback");
+        feedback.className = `feedback show ${isCorrect ? "good" : "bad"}`;
+        feedback.textContent = isCorrect ? "Correct." : `Correct answer: ${item.dataset.answer}`;
+      });
+    });
+
+    document.getElementById("checkReading").addEventListener("click", () => {
+      const checks = [["read1", "Herr Lehmann"], ["read2", "Frau Krüger"], ["read3", "Frau Yilmaz"]];
+      const correct = checks.filter(([id, answer]) => normalize(document.getElementById(id).value).includes(normalize(answer))).length;
+      const box = document.getElementById("readingFeedback");
+      box.classList.remove("hidden");
+      box.textContent = `Reading names: ${correct} / 3 correct. Answers: Herr Lehmann, Frau Krüger, Frau Yilmaz.`;
+      document.getElementById("scoreReading").value = Math.max(1, Math.round((correct / 3) * 5));
+      refreshScores();
+    });
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) { alert("Reading aloud is not available in this browser."); return; }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "de-DE";
+      utterance.rate = .9;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.getElementById("readWords").addEventListener("click", () => speak("Vitalzeichen. Körpertemperatur. Puls. Blutdruck. Atmung. Sauerstoffsättigung. Schmerzskala. Schmerzlokalisation. Übelkeit. Schwindel. Atemnot. Flüssigkeitsaufnahme. messen. kontrollieren. beobachten. einschätzen. klagen über. dokumentieren."));
+    document.getElementById("readHandover").addEventListener("click", () => speak(document.getElementById("handoverText").value || "Ich übergebe Frau Yilmaz. Sie berichtet über Atemnot bei Belastung."));
+    document.getElementById("showModel").addEventListener("click", () => document.getElementById("modelAnswer").classList.toggle("show"));
+    document.getElementById("saveWriting").addEventListener("click", () => { localStorage.setItem("pflegebericht-week-2", document.getElementById("pflegebericht").value); alert("Writing saved in this browser."); });
+    const savedWriting = localStorage.getItem("pflegebericht-week-2");
+    if (savedWriting) document.getElementById("pflegebericht").value = savedWriting;
+
+    function refreshScores() {
+      const sliders = [...document.querySelectorAll(".score-grid input[type='range']")];
+      const values = sliders.map(slider => Number(slider.value));
+      sliders.forEach(slider => { slider.parentElement.querySelector("output").textContent = slider.value; });
+      const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+      document.getElementById("skillResult").textContent = `Average skill level: ${average.toFixed(1)} / 5`;
+      let advice = "Good start. Focus on vital sign vocabulary and Nebensätze.";
+      if (average < 2.5) advice = "Use short sentences first. Practice values and connectors every day.";
+      if (average >= 4) advice = "Strong base. Next step: longer cases with Pflegeplanung and documentation.";
+      document.getElementById("skillAdvice").textContent = advice;
+    }
+
+    document.querySelectorAll(".score-grid input[type='range']").forEach(slider => slider.addEventListener("input", refreshScores));
+    document.getElementById("createSummary").addEventListener("click", () => {
+      const summary = [
+        "Week 2 result",
+        "",
+        "Symptoms:",
+        document.getElementById("symptomBox").value || "[empty]",
+        "",
+        "Values:",
+        document.getElementById("valueBox").value || "[empty]",
+        "",
+        "Risks:",
+        document.getElementById("riskBox").value || "[empty]",
+        "",
+        "Measures:",
+        document.getElementById("measureBox").value || "[empty]",
+        "",
+        "Pflegebericht:",
+        document.getElementById("pflegebericht").value || "[empty]",
+        "",
+        "Handover:",
+        document.getElementById("handoverText").value || "[empty]",
+        "",
+        `Reading: ${document.getElementById("scoreReading").value}/5`,
+        `Grammar: ${document.getElementById("scoreGrammar").value}/5`,
+        `Vocabulary: ${document.getElementById("scoreVocab").value}/5`,
+        `Writing: ${document.getElementById("scoreWriting").value}/5`
+      ].join("\n");
+      document.getElementById("summaryText").value = summary;
+    });
+    refreshScores();
+  </script>
+</body>
+</html>
