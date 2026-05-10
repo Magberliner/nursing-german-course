@@ -3001,9 +3001,17 @@
     }
 
     function renderScore() {
-      const values = progress[lessonId()]?.skills || { reading: 3, grammar: 3, writing: 3, confidence: 3 };
+      const status = progress[lessonId()] || {};
+      const values = status.skills || { reading: 3, grammar: 3, writing: 3, confidence: 3 };
+      const writingSaved = Boolean(store.get(`pflege-campus-writing-${lessonId()}`));
+      const grammarScore = status.grammarScore ? `${status.grammarScore.correct} / ${status.grammarScore.total}` : "Not practiced yet";
       return `
         <h3>Skill Check</h3>
+        <div class="grid-3">
+          <div class="card"><strong>Lesson</strong><br>${status.done ? "Complete" : "In progress"}</div>
+          <div class="card"><strong>Grammar Quiz</strong><br>${grammarScore}</div>
+          <div class="card"><strong>Writing</strong><br>${writingSaved ? "Saved" : "Not saved yet"}</div>
+        </div>
         <div class="score-grid">
           ${Object.entries(values).map(([key, value]) => `
             <div class="card">
@@ -3056,8 +3064,13 @@
       const saveWriting = document.getElementById("saveWriting");
       if (saveWriting) {
         saveWriting.addEventListener("click", () => {
-          store.set(`pflege-campus-writing-${lessonId()}`, document.getElementById("writingBox").value);
-          alert("Writing saved.");
+          const id = lessonId();
+          store.set(`pflege-campus-writing-${id}`, document.getElementById("writingBox").value);
+          progress[id] = progress[id] || {};
+          progress[id].writingSavedAt = new Date().toISOString();
+          saveProgress();
+          saveWriting.textContent = "Saved";
+          setTimeout(() => { saveWriting.textContent = "Save writing"; }, 1400);
         });
       }
 
@@ -3093,6 +3106,10 @@
       const correct = cards.filter(card => card.dataset.correct === "true").length;
       document.getElementById("grammarScore").textContent = `Grammar score: ${correct} / ${cards.length}`;
       document.getElementById("grammarProgress").style.width = `${correct / cards.length * 100}%`;
+      const id = lessonId();
+      progress[id] = progress[id] || {};
+      progress[id].grammarScore = { correct, total: cards.length };
+      saveProgress();
     }
 
     function updateSkillResult() {
@@ -3127,6 +3144,11 @@
       if (confirm("Reset all Pflege Deutsch Campus progress?")) {
         progress = {};
         store.remove(stateKey);
+        try {
+          Object.keys(localStorage)
+            .filter(key => key.startsWith("pflege-campus-writing-"))
+            .forEach(key => localStorage.removeItem(key));
+        } catch (error) {}
         safeRender();
       }
     });
